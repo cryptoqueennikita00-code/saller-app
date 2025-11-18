@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title>E-Commerce Platform</title>
+    <style>
+      /* Loading screen styles */
+      #app-loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+      
+      .loading-content {
+        text-align: center;
+      }
+      
+      .loading-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #3498db;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 2s linear infinite;
+        margin: 0 auto 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>JavaScript Required</h1>
+        <p>We're sorry but our e-commerce platform requires JavaScript to function properly.</p>
+        <p>Please enable JavaScript in your browser settings and refresh the page.</p>
+        <p>If you need assistance, please contact support.</p>
+      </div>
+    </noscript>
+    
+    <!-- Loading screen that shows while Vue app is loading -->
+    <div id="app-loading">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <h2>Loading E-Commerce Platform...</h2>
+        <p>Please wait while we load your shopping experience</p>
+      </div>
+    </div>
+    
+    <!-- Vue app mount point -->
+    <div id="app"></div>
+    
+    <script>
+      // Hide loading screen when Vue app mounts
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loadingElement = document.getElementById('app-loading');
+          if (loadingElement) {
+            loadingElement.style.display = 'none';
+          }
+        }, 1000);
+      });
+    </script>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
